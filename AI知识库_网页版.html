@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 知识库 | 黄仁勋五层蛋糕模型 · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1117;
+  --ink-muted: #4a4e5c;
+  --ink-light: #8b90a0;
+  --bg: #f8f7f4;
+  --bg-card: #ffffff;
+  --bg-alt: #f0eee9;
+  --accent: #2d3a8c;
+  --accent-soft: #e8eaf8;
+  --gold: #c4922a;
+  --gold-soft: #fdf4e3;
+  --teal: #0d6e56;
+  --teal-soft: #e4f4ef;
+  --red: #9b2626;
+  --red-soft: #fdeaea;
+  --border: #e2ddd7;
+  --border-strong: #c8c3bb;
+  --sidebar-bg: #12172b;
+  --sidebar-text: #c8cedf;
+  --sidebar-accent: #7b8fff;
+  --sidebar-hover: #1e2640;
+  --sidebar-active: #2d3a8c;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+  --font-serif: 'Noto Serif SC', serif;
+  --font-sans: 'Noto Sans SC', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* ── LAYOUT ─────────────────────────────────────────────── */
+.layout { display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ─────────────────────────────────────────────── */
+.sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: var(--sidebar-bg);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: #2d3a8c transparent;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: #2d3a8c; border-radius: 2px; }
+
+.sidebar-logo {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar-logo h1 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+.sidebar-logo p {
+  font-size: 11px;
+  color: #6b75a0;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-search {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar-search input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 7px 12px 7px 32px;
+  font-size: 13px;
+  color: var(--sidebar-text);
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b75a0' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+}
+.sidebar-search input:focus { border-color: var(--sidebar-accent); }
+.sidebar-search input::placeholder { color: #4a5070; }
+
+.sidebar-nav { padding: 8px 0; flex: 1; }
+
+.nav-group-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3d4560;
+  padding: 16px 24px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 24px;
+  font-size: 13px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  border-left: 2px solid transparent;
+  line-height: 1.4;
+}
+.nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+.nav-item.active {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-accent);
+  border-left-color: var(--sidebar-accent);
+}
+.nav-item .nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+.nav-item .nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(123,143,255,0.15);
+  color: var(--sidebar-accent);
+  white-space: nowrap;
+}
+.nav-sub {
+  padding-left: 16px;
+}
+.nav-sub .nav-item {
+  padding: 5px 24px 5px 32px;
+  font-size: 12px;
+  color: #6b75a0;
+}
+.nav-sub .nav-item:hover, .nav-sub .nav-item.active { color: var(--sidebar-text); }
+
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 11px;
+  color: #3d4560;
+}
+
+/* ── MAIN CONTENT ─────────────────────────────────────────── */
+.main {
+  margin-left: 280px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── TOP BAR ─────────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  background: rgba(248,247,244,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 50;
+}
+.breadcrumb {
+  font-size: 13px;
+  color: var(--ink-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb span { color: var(--ink-muted); }
+.topbar-actions { display: flex; gap: 8px; }
+.btn-icon {
+  width: 32px; height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-muted);
+  font-size: 14px;
+  transition: all 0.15s;
+}
+.btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+.progress-bar {
+  position: fixed;
+  top: 0; left: 280px; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s;
+  z-index: 200;
+}
+
+/* ── CONTENT AREA ─────────────────────────────────────────── */
+.content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 48px 120px;
+}
+
+/* ── HERO SECTION ─────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, #12172b 0%, #1e2a5e 50%, #12172b 100%);
+  padding: 72px 48px 64px;
+  margin-bottom: 0;
+}
+.hero-inner { max-width: 860px; margin: 0 auto; }
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(123,143,255,0.15);
+  border: 1px solid rgba(123,143,255,0.3);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  color: #7b8fff;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+.hero p {
+  font-size: 16px;
+  color: #8090b8;
+  max-width: 560px;
+  line-height: 1.7;
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6070a0;
+}
+.hero-meta-item strong { color: #c8cedf; font-weight: 500; }
+
+.legend {
+  display: flex;
+  gap: 20px;
+  padding: 16px 48px;
+  background: #1a2040;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.legend-inner { max-width: 860px; margin: 0 auto; display: flex; gap: 20px; width: 100%; }
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #6b75a0;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-green { background: #e4f4ef; color: #0d6e56; }
+.badge-yellow { background: #fdf4e3; color: #c4922a; }
+.badge-red { background: #fdeaea; color: #9b2626; }
+
+/* ── SECTION WRAPPERS ─────────────────────────────────────── */
+.section {
+  padding: 64px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-child { border-bottom: none; }
+.section-inner { max-width: 860px; margin: 0 auto; }
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.section-number {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.section-title-wrap h2 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.section-title-wrap p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+/* ── TYPOGRAPHY ─────────────────────────────────────────────── */
+h3.sub-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 36px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+h4.mini-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 24px 0 10px;
+  letter-spacing: 0.01em;
+}
+.prose p {
+  margin-bottom: 14px;
+  color: var(--ink);
+  line-height: 1.8;
+}
+.prose p:last-child { margin-bottom: 0; }
+
+/* ── CARDS ─────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.card-sm {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.card-sm:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.card-sm h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.card-sm p { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+
+/* ── CALLOUT ─────────────────────────────────────────────────── */
+.callout {
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 16px 0;
+  border-left: 3px solid;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.callout-blue { background: var(--accent-soft); border-color: var(--accent); color: #2d3a8c; }
+.callout-gold { background: var(--gold-soft); border-color: var(--gold); color: #7a5a10; }
+.callout-teal { background: var(--teal-soft); border-color: var(--teal); color: #0d6e56; }
+.callout-red { background: var(--red-soft); border-color: var(--red); color: #7a1e1e; }
+.callout strong { font-weight: 600; }
+
+/* ── TABLE ─────────────────────────────────────────────────── */
+.table-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+thead tr { background: var(--accent); }
+thead th {
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  font-size: 12px;
+}
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-alt); }
+tbody tr:hover { background: var(--accent-soft); transition: background 0.12s; }
+td { padding: 11px 16px; vertical-align: top; line-height: 1.6; }
+td:first-child { font-weight: 500; color: var(--ink); }
+
+/* ── LIST ─────────────────────────────────────────────────── */
+.list { margin: 12px 0; }
+.list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.list-item::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+.list-numbered { counter-reset: list-counter; }
+.list-numbered .list-item::before {
+  content: counter(list-counter);
+  counter-increment: list-counter;
+  width: 20px; height: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  margin-top: 2px;
+}
+
+/* ── TABS ─────────────────────────────────────────────────── */
+.tabs { margin: 24px 0; }
+.tab-nav {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  font-family: var(--font-sans);
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--accent); }
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.tab-panel { display: none; padding: 24px 0; }
+.tab-panel.active { display: block; }
+
+/* ── ACCORDION ─────────────────────────────────────────────── */
+.accordion { margin: 12px 0; }
+.accordion-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.accordion-header {
+  width: 100%;
+  padding: 14px 20px;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  font-family: var(--font-sans);
+  gap: 12px;
+  transition: background 0.12s;
+}
+.accordion-header:hover { background: var(--bg-alt); }
+.accordion-header.open { color: var(--accent); }
+.accordion-icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition: transform 0.2s, background 0.15s;
+}
+.accordion-header.open .accordion-icon {
+  transform: rotate(180deg);
+  background: var(--accent);
+  color: #fff;
+}
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding: 0 20px;
+}
+.accordion-body.open {
+  max-height: 2000px;
+  padding: 0 20px 20px;
+}
+
+/* ── LAYER CAKE VISUAL ─────────────────────────────────────── */
+.layer-cake { margin: 32px 0; }
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 4px;
+  transition: transform 0.15s;
+}
+.layer:hover { transform: translateX(6px); }
+.layer-label {
+  width: 120px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding-right: 16px;
+  flex-shrink: 0;
+}
+.layer-bar {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.layer-bar:hover { filter: brightness(0.97); }
+.layer-desc { font-size: 12px; font-weight: 400; opacity: 0.75; }
+.l5 { background: #2d3a8c; color: #fff; }
+.l4 { background: #3d6b99; color: #fff; margin-left: 20px; margin-right: 20px; }
+.l3 { background: #4a8a7a; color: #fff; margin-left: 40px; margin-right: 40px; }
+.l2 { background: #8a7a3a; color: #fff; margin-left: 60px; margin-right: 60px; }
+.l1 { background: #6b6b7a; color: #fff; margin-left: 80px; margin-right: 80px; }
+
+/* ── ROLE CARDS ─────────────────────────────────────────────── */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.role-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  cursor: default;
+}
+.role-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.role-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.role-avatar {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.role-name { font-size: 14px; font-weight: 600; }
+.role-sub { font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+.role-body { font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 10px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.tag-ai { background: var(--accent-soft); color: var(--accent); }
+.tag-risk { background: var(--gold-soft); color: var(--gold); }
+
+/* ── TOOL CARD GRID ─────────────────────────────────────────── */
+.tool-section { margin-bottom: 28px; }
+.tool-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  transition: all 0.12s;
+}
+.tool-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.tool-card .t-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.tool-card .t-desc { font-size: 11px; color: var(--ink-muted); line-height: 1.4; }
+.tool-card .t-tag {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 8px;
+}
+.t-free { background: #e4f4ef; color: #0d6e56; }
+.t-paid { background: #fdf4e3; color: #c4922a; }
+.t-cn { background: var(--accent-soft); color: var(--accent); }
+
+/* ── PLATFORM COMPARE CARDS ─────────────────────────────────── */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.platform-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  transition: all 0.15s;
+}
+.platform-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+.platform-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.platform-type { font-size: 11px; color: var(--ink-muted); margin-bottom: 12px; }
+.platform-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.platform-row:last-child { border-bottom: none; }
+.platform-row .pr-label { color: var(--ink-muted); }
+.platform-row .pr-val { font-weight: 500; }
+.dot-high { color: #0d6e56; }
+.dot-mid { color: #c4922a; }
+.dot-low { color: #9b2626; }
+
+/* ── STATS ROW ─────────────────────────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  text-align: center;
+}
+.stat-num { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
+
+/* ── TIMELINE ─────────────────────────────────────────────── */
+.timeline { margin: 20px 0; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.timeline-item {
+  display: flex;
+  gap: 20px;
+  padding: 0 0 24px 0;
+  position: relative;
+}
+.timeline-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  z-index: 1;
+  position: relative;
+}
+.timeline-content { flex: 1; padding-top: 8px; }
+.timeline-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.timeline-subtitle { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; }
+.timeline-body { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+
+/* ── MARKET HEATMAP GRID ─────────────────────────────────────── */
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 20px 0;
+}
+.heatmap-cell {
+  background: var(--bg-card);
+  padding: 16px 18px;
+}
+.heatmap-cell .hm-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-light); text-transform: uppercase; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.heatmap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  cursor: default;
+  transition: background 0.12s;
+}
+.heatmap-item:last-child { border-bottom: none; }
+.heatmap-item:hover { color: var(--accent); }
+.heat-stars { color: var(--gold); font-size: 11px; }
+
+/* ── CHIP LABEL ─────────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid;
+}
+.chip-accent { background: var(--accent-soft); border-color: #c5caeb; color: var(--accent); }
+.chip-gold { background: var(--gold-soft); border-color: #e8d5a0; color: var(--gold); }
+.chip-teal { background: var(--teal-soft); border-color: #a0d4c5; color: var(--teal); }
+
+/* ── SEARCH HIGHLIGHT ─────────────────────────────────────────── */
+.highlight { background: #fff3a0; border-radius: 2px; }
+
+/* ── SCROLL TO TOP ─────────────────────────────────────────── */
+.scroll-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.2s;
+  z-index: 99;
+}
+.scroll-top.visible { opacity: 1; transform: translateY(0); }
+
+/* ── DIVIDER ─────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 28px 0;
+}
+
+/* ── MOBILE ─────────────────────────────────────────────────── */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 200;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--sidebar-bg);
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.menu-toggle span {
+  display: block;
+  width: 18px; height: 1.5px;
+  background: #fff;
+  transition: all 0.2s;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .progress-bar { left: 0; }
+  .menu-toggle { display: flex; }
+  .hero { padding: 48px 24px 40px; }
+  .hero h1 { font-size: 28px; }
+  .section { padding: 40px 24px; }
+  .content { padding: 32px 24px 80px; }
+  .topbar { padding: 12px 24px; }
+  .heatmap-grid { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; }
+  .role-grid { grid-template-columns: 1fr; }
+  .platform-grid { grid-template-columns: 1fr; }
+}
+
+/* ── ANIMATIONS ─────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.5s ease forwards;
+}
+.fade-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.fade-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
+
+/* ── QUOTE ─────────────────────────────────────────────────── */
+.quote {
+  border-left: 3px solid var(--accent);
+  padding: 12px 20px;
+  margin: 20px 0;
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--accent);
+  line-height: 1.7;
+}
+
+/* ── CODE ─────────────────────────────────────────────────── */
+code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg-alt);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #b83a88;
+}
+
+/* ── BACK TO TOP ANCHOR ─────────────────────────────────────── */
+.section-anchor { position: relative; top: -80px; display: block; visibility: hidden; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="layout">
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <h1>AI 知识库</h1>
+    <p>五层蛋糕模型 · 2026版</p>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" id="searchInput" placeholder="搜索关键词..." />
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group-title">导读</div>
+    <a class="nav-item" href="#intro"><span class="nav-dot"></span>入场：先把 AI 说清楚</a>
+
+    <div class="nav-group-title">第五层 · 应用层</div>
+    <a class="nav-item" href="#s5a"><span class="nav-dot"></span>5A · 全局感<span class="nav-badge">核心</span></a>
+    <a class="nav-item" href="#s5b"><span class="nav-dot"></span>5B · 行业全景</a>
+    <a class="nav-item" href="#s5c"><span class="nav-dot"></span>5C · 岗位场景</a>
+    <a class="nav-item" href="#s5d"><span class="nav-dot"></span>5D · AI Agent<span class="nav-badge">重点</span></a>
+    <div class="nav-sub">
+      <a class="nav-item" href="#s5d-basic">· Agent 基础</a>
+      <a class="nav-item" href="#s5d-build">· 企业构建路径</a>
+      <a class="nav-item" href="#s5d-prompt">· Prompt/Context 工程</a>
+      <a class="nav-item" href="#s5d-harness">· Harness/Skill 体系</a>
+      <a class="nav-item" href="#s5d-platform">· 平台现状分析<span class="nav-badge">新增</span></a>
+      <a class="nav-item" href="#s5d-coding">· 编程 Agent</a>
+    </div>
+    <a class="nav-item" href="#s5e"><span class="nav-dot"></span>5E · 企业落地现实</a>
+    <a class="nav-item" href="#s5f"><span class="nav-dot"></span>5F · 市场格局</a>
+
+    <div class="nav-group-title">第四层 · 模型层</div>
+    <a class="nav-item" href="#s4"><span class="nav-dot"></span>模型层：AI 的大脑</a>
+
+    <div class="nav-group-title">第三层 · 基础设施</div>
+    <a class="nav-item" href="#s3"><span class="nav-dot"></span>基础设施：AI 住在哪里</a>
+
+    <div class="nav-group-title">第一二层 · 底层</div>
+    <a class="nav-item" href="#s12"><span class="nav-dot"></span>芯片 + 能源</a>
+
+    <div class="nav-group-title">附录</div>
+    <a class="nav-item" href="#appendix-a"><span class="nav-dot"></span>A · 术语表</a>
+    <a class="nav-item" href="#appendix-b"><span class="nav-dot"></span>B · 工具地图</a>
+    <a class="nav-item" href="#appendix-c"><span class="nav-dot"></span>C · 话术参考</a>
+    <a class="nav-item" href="#appendix-d"><span class="nav-dot"></span>D · 推荐阅读</a>
+  </nav>
+  <div class="sidebar-footer">
+    🟢 人人能懂 &nbsp;🟡 进阶理解 &nbsp;🔴 选读
+  </div>
+</aside>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag fade-up">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+      内部知识库 · 对外对齐工具
+    </div>
+    <h1 class="fade-up fade-up-delay-1">AI 知识库<br/>黄仁勋五层蛋糕模型</h1>
+    <p class="fade-up fade-up-delay-2">从应用层出发，由浅及深理解整个 AI 产业结构。面向内部团队与渠道伙伴，帮助在任何对话场景中快速对齐认知。</p>
+    <div class="hero-meta fade-up fade-up-delay-3">
+      <div class="hero-meta-item"><strong>55%</strong> 应用层</div>
+      <div class="hero-meta-item"><strong>25%</strong> 模型层</div>
+      <div class="hero-meta-item"><strong>20%</strong> 底层基础</div>
+      <div class="hero-meta-item"><strong>2026</strong> 持续更新</div>
+    </div>
+  </div>
+</div>
+<div class="legend">
+  <div class="legend-inner">
+    <div class="legend-item"><span class="badge badge-green">🟢 入门</span> 人人能听懂，对话基础</div>
+    <div class="legend-item"><span class="badge badge-yellow">🟡 进阶</span> 多读一遍能懂，深度对话</div>
+    <div class="legend-item"><span class="badge badge-red">🔴 专家</span> 选读，有背景知识更有价值</div>
+  </div>
+</div>
+
+<!-- ══════════ INTRO ══════════ -->
+<span class="section-anchor" id="intro"></span>
+<div class="section">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number">导</div>
+    <div class="section-title-wrap">
+      <h2>入场 | 在讲五层之前，先把 AI 说清楚</h2>
+      <p>建立最基础的认知框架，让任何人都能参与 AI 对话</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">AI 到底是什么？ <span class="badge badge-green">🟢</span></h3>
+  <div class="prose">
+    <p>先忘掉所有技术词汇。AI，说白了就是一种<strong>能从大量例子中学会"怎么做某件事"的软件</strong>。</p>
+    <p>就像你教一个孩子认猫，不需要给他一本"猫的定义手册"，只需要指着图片说"这是猫、这不是猫"。看得多了，他自然就学会了。AI 的学习方式和这个一模一样——它看了海量的文字、图片、声音之后，学会了怎么写文章、怎么回答问题、怎么识别图像。</p>
+    <p>它没有真正"理解"任何事情，但它非常擅长识别规律、完成任务。</p>
+  </div>
+  <div class="callout callout-gold">
+    <strong>实践原则：</strong>AI 是一个能力很强但有时候会自信地说错话的助手。用它提效，但关键决策要人来把关。
+  </div>
+
+  <h3 class="sub-title">为什么 AI 在 2022 年后突然变了？ <span class="badge badge-green">🟢</span></h3>
+  <div class="prose">
+    <p>AI 这个概念已经存在几十年了，但 2022 年 11 月 ChatGPT 出现，一切都变了。以前的 AI 是<strong>窄 AI</strong>——下围棋的 AI 不会写文章，识别人脸的 AI 不会翻译。现在的大语言模型（LLM）像一个博览群书的通才，能写作、能翻译、能编代码、能分析数据——一个模型，解决一大类问题。</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">100×</div><div class="stat-label">推理成本 2年内下降</div></div>
+    <div class="stat-card"><div class="stat-num">2022</div><div class="stat-label">ChatGPT 出现，行业转折点</div></div>
+    <div class="stat-card"><div class="stat-num">55%</div><div class="stat-label">知识库聚焦应用层</div></div>
+    <div class="stat-card"><div class="stat-num">70%</div><div class="stat-label">AI 项目失败非技术原因</div></div>
+  </div>
+
+  <h3 class="sub-title">黄仁勋的五层蛋糕 <span class="badge badge-green">🟢</span></h3>
+  <div class="prose"><p>英伟达 CEO 黄仁勋用"五层蛋糕"描述整个 AI 产业结构。每一层依赖下一层，下层是上层的基础设施，上层是下层的商业出口。</p></div>
+  <div class="layer-cake">
+    <div class="layer">
+      <div class="layer-label">应用层</div>
+      <div class="layer-bar l5" onclick="document.getElementById('s5a').scrollIntoView({behavior:'smooth'})">
+        第五层：应用层 <span class="layer-desc">AI 真正创造价值的地方 · 55% 篇幅</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-label">模型层</div>
+      <div class="layer-bar l4" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})">
+        第四层：模型层 <span class="layer-desc">大语言模型 · 25% 篇幅</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-label">基础设施</div>
+      <div class="layer-bar l3" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})">
+        第三层：基础设施层 <span class="layer-desc">云计算、数据中心</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-label">芯片层</div>
+      <div class="layer-bar l2" onclick="document.getElementById('s12').scrollIntoView({behavior:'smooth'})">
+        第二层：芯片层 <span class="layer-desc">GPU / NPU</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-label">能源层</div>
+      <div class="layer-bar l1" onclick="document.getElementById('s12').scrollIntoView({behavior:'smooth'})">
+        第一层：能源层 <span class="layer-desc">电力、冷却、数据中心选址</span>
+      </div>
+    </div>
+  </div>
+  <div class="callout callout-blue">
+    <strong>为什么真正的竞争在应用层？</strong>底层的模型能力正在快速变成"基础设施"而非"核心壁垒"。就像二十年前"有网站"是竞争优势，现在有网站只是基本门槛。真正拉开差距的是：谁更了解行业业务逻辑、谁能把 AI 嵌入真实工作流、谁拥有独特的数据资产。
+  </div>
+</div>
+</div>
+
+<!-- ══════════ 5A ══════════ -->
+<span class="section-anchor" id="s5a"></span>
+<div class="section" style="background: linear-gradient(180deg, #fafaf8 0%, var(--bg) 100%);">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#2d3a8c;">5A</div>
+    <div class="section-title-wrap">
+      <h2>全局感：现在的 AI 应用到底到哪一步了</h2>
+      <p>第五层 · 应用层 · 先建立坐标系，再进入细节</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">跑通的和吹牛的，先分清楚 <span class="badge badge-green">🟢</span></h3>
+  <div class="tabs">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-done')">已真实落地 ✅</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-hype')">还在吹牛 ⚠️</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-3mode')">企业三种姿势</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-maturity')">成熟度四阶段</button>
+    </div>
+    <div id="tab-done" class="tab-panel active">
+      <div class="card-grid">
+        <div class="card-sm"><h4>代码辅助写作</h4><p>GitHub Copilot、Cursor 等，全球数百万开发者每天在用</p></div>
+        <div class="card-sm"><h4>智能客服</h4><p>替代了大量一线客服席位，头部电商承接 70%+ 工单</p></div>
+        <div class="card-sm"><h4>文档处理与总结</h4><p>合同审查、会议纪要、报告生成，已成企业标配</p></div>
+        <div class="card-sm"><h4>图像生成</h4><p>广告素材、产品设计、UI 原型，Midjourney 数百万付费用户</p></div>
+        <div class="card-sm"><h4>AI 搜索增强</h4><p>微软 Bing、Google 的 AI 搜索已改变信息获取方式</p></div>
+        <div class="card-sm"><h4>语音转文字</h4><p>实时翻译、字幕生成、多语言内容生产</p></div>
+      </div>
+      <div class="callout callout-teal">识别真实落地的标准只有一个：<strong>有没有真实用户、真实付费、真实规模。</strong></div>
+    </div>
+    <div id="tab-hype" class="tab-panel">
+      <div class="list">
+        <div class="list-item">完全自主的 AI 医生（能辅助诊断，不能独立行医——监管和法律责任都没跟上）</div>
+        <div class="list-item">无人监督的 AI 法律代理（幻觉风险太高，律师必须复核每一个结论）</div>
+        <div class="list-item">完全替代人类的 AI 销售（高价值客户决策仍需人介入，AI 负责前期研究）</div>
+        <div class="list-item">AGI 通用人工智能——马斯克说"明年"，黄仁勋说"十年"，都没有可靠的时间线</div>
+        <div class="list-item">"接入 AI 就能提升 XX%"的通用承诺——效果高度依赖场景和实施质量</div>
+      </div>
+    </div>
+    <div id="tab-3mode" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>姿势</th><th>本质</th><th>典型案例</th><th>改变程度</th></tr></thead>
+          <tbody>
+            <tr><td>AI 功能</td><td>原有产品加了 AI 按钮或功能</td><td>Word 加 Copilot，钉钉加 AI 助手</td><td>低，锦上添花</td></tr>
+            <tr><td>AI 产品</td><td>产品价值主张就是 AI，没有 AI 就没有产品</td><td>Cursor（AI 编程），Harvey（AI 法律）</td><td>中，重构工作方式</td></tr>
+            <tr><td>AI 原生</td><td>整个业务逻辑基于 AI 重构，没有历史包袱</td><td>Perplexity（AI 搜索），Character.ai</td><td>高，颠覆性替代</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="tab-maturity" class="tab-panel">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#e8eaf8;color:#2d3a8c;">1</div>
+          <div class="timeline-content">
+            <div class="timeline-title">自动化阶段</div>
+            <div class="timeline-subtitle">ROI 最清晰，风险最低，大多数企业的起点</div>
+            <div class="timeline-body">用 AI 替代重复性、规则明确的人工操作。数据录入、格式转换、标准化问答。</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#dff0ea;color:#0d6e56;">2</div>
+          <div class="timeline-content">
+            <div class="timeline-title">增强阶段</div>
+            <div class="timeline-subtitle">当前最主流的落地形态</div>
+            <div class="timeline-body">AI 不替代人，而是让人做得更快更好。医生用 AI 辅助读片，律师用 AI 辅助审合同。人仍然决策，AI 提升效率。</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#fdf4e3;color:#c4922a;">3</div>
+          <div class="timeline-content">
+            <div class="timeline-title">自主阶段</div>
+            <div class="timeline-subtitle">2025—2026 年快速成熟中</div>
+            <div class="timeline-body">AI 能独立完成完整任务，只在必要时寻求人工介入。客服 Agent 处理 80% 工单，剩下复杂问题转人工。</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#fdeaea;color:#9b2626;">4</div>
+          <div class="timeline-content">
+            <div class="timeline-title">涌现阶段</div>
+            <div class="timeline-subtitle">当前前沿，大多数还在实验室</div>
+            <div class="timeline-body">多个 AI 系统协同，产生单个系统无法实现的集体智能。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ 5B ══════════ -->
+<span class="section-anchor" id="s5b"></span>
+<div class="section">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#2d3a8c;">5B</div>
+    <div class="section-title-wrap">
+      <h2>各行各业，AI 在干什么</h2>
+      <p>每个行业：解决什么问题 → 真实案例 → 落地卡点 → 机会</p>
+    </div>
+  </div>
+  <div class="accordion" id="industries">
+    <!-- 金融 -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>💰 金融 <span class="badge badge-green" style="margin-left:8px;">🟢</span><span class="badge badge-yellow" style="margin-left:4px;">🟡</span></span>
+        <span class="accordion-icon">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="prose"><p>金融是 AI 落地最快、商业价值最清晰的行业。核心场景：风控和反欺诈（实时识别异常交易）、智能客服（替代大量基础咨询席位）、合规报告自动化、投研辅助。</p></div>
+        <div class="callout callout-teal"><strong>真实案例：</strong>JPMorgan 的 COIN 系统用 AI 解析贷款合同，原来需要 36 万小时人工完成的工作，现在数秒完成。国内招商银行的 AI 客服承接了超过 80% 的线上咨询量。</div>
+        <div class="callout callout-gold"><strong>落地卡点：</strong>金融数据极度敏感，监管合规要求严苛；模型决策的可解释性是监管要求（"为什么拒绝这笔贷款"必须能说清楚）；系统与核心银行系统的集成复杂度高。</div>
+      </div>
+    </div>
+    <!-- 医疗 -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>🏥 医疗健康 <span class="badge badge-green" style="margin-left:8px;">🟢</span><span class="badge badge-yellow" style="margin-left:4px;">🟡</span></span>
+        <span class="accordion-icon">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="prose"><p>医疗 AI 最成熟的落地点，不是"AI 诊断"，而是流程效率优化。核心场景：医学影像辅助诊断（CT、X 光的 AI 初筛）、病历结构化、药物研发加速、院前分诊。</p></div>
+        <div class="callout callout-teal"><strong>真实案例：</strong>Google DeepMind 的 AlphaFold 解决了困扰生物学界 50 年的蛋白质折叠问题，已加速了数千个药物研究项目。国内阿里健康、腾讯觅影在医学影像 AI 方面有大量医院落地案例。</div>
+        <div class="callout callout-gold"><strong>落地卡点：</strong>医疗数据孤岛严重；AI 结论的法律责任归属不明确；药监审批流程未跟上 AI 研发节奏。</div>
+      </div>
+    </div>
+    <!-- 制造 -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>🏭 制造与工业 <span class="badge badge-yellow" style="margin-left:8px;">🟡</span></span>
+        <span class="accordion-icon">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="prose"><p>制造业的 AI 落地有独特特点：价值很高，但门槛也很高，因为工业数据的获取和标注极度困难。核心场景：质量检测（视觉 AI 替代人工巡检）、预测性维护（通过传感器数据预测设备故障）、供应链优化、数字孪生。</p></div>
+        <div class="callout callout-teal"><strong>真实案例：</strong>富士康在生产线上部署视觉 AI，将产品缺陷检出率提升至 99.9% 以上；西门子用数字孪生将新工厂的调试时间从数月压缩到数周。</div>
+        <div class="callout callout-gold"><strong>落地卡点：</strong>工业现场的 OT（操作技术）网络与 IT 网络长期隔离，数据采集本身就是挑战；工业数据标注需要大量领域专家；生产环境容错率极低。</div>
+      </div>
+    </div>
+    <!-- 法律 -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>⚖️ 法律 <span class="badge badge-yellow" style="margin-left:8px;">🟡</span><span class="badge badge-red" style="margin-left:4px;">🔴</span></span>
+        <span class="accordion-icon">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="prose"><p>法律行业的 AI 落地正处于一个有趣的临界点：技术已经足够好，但法律责任的边界还没有厘清。核心场景：合同审查（自动识别风险条款）、案例检索、法规合规分析、法律文书起草。</p></div>
+        <div class="callout callout-teal"><strong>真实案例：</strong>Harvey AI 已被 Allen &amp; Overy 等顶级律所采用；国内 iLaw 等产品在中小律所有一定渗透率。</div>
+        <div class="callout callout-red"><strong>核心风险：</strong>大模型的幻觉问题在法律场景是致命的。2023 年美国真实发生了律师因引用 AI 捏造判例而被法院处罚的案例。所有 AI 法律工具的输出必须经律师核实。</div>
+      </div>
+    </div>
+    <!-- 网络安全 -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>🔒 网络安全 <span class="badge badge-yellow" style="margin-left:8px;">🟡</span></span>
+        <span class="accordion-icon">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="prose"><p>AI 在网络安全领域的两个方向相互对立，同时进行。</p></div>
+        <div class="card-grid">
+          <div class="card-sm" style="border-color:#a0d4c5;"><h4 style="color:#0d6e56;">防守侧</h4><p>AI 提升威胁检测速度和精度（从规则匹配到行为基线）、自动化 SOC 重复性工作、让威胁情报生产效率大幅提升。</p></div>
+          <div class="card-sm" style="border-color:#f0a0a0;"><h4 style="color:#9b2626;">攻击侧</h4><p>AI 生成的钓鱼邮件个性化程度大幅提升；深度伪造（Deepfake）被用于社会工程学攻击，伪造 CEO 语音指令汇款已有真实案例。</p></div>
+        </div>
+        <div class="callout callout-blue"><strong>对销售的核心启示：</strong>客户的安全需求正在从"防传统攻击"升级到"防 AI 增强的攻击"，同时他们自身的 AI 转型也带来了新的攻击面。这两个方向都是新的商业机会入口。</div>
+      </div>
+    </div>
+    <!-- 更多行业 -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>📦 更多行业（教育、零售、政府）<span class="badge badge-green" style="margin-left:8px;">🟢</span></span>
+        <span class="accordion-icon">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>行业</th><th>核心 AI 场景</th><th>落地卡点</th></tr></thead>
+            <tbody>
+              <tr><td>教育</td><td>个性化辅导、AI 家教（7×24 答疑）、作业批改、内容生成</td><td>C 端付费意愿低；AI 写作与学术诚信争议</td></tr>
+              <tr><td>零售/电商</td><td>个性化推荐、智能客服、AI 选品、需求预测与库存优化</td><td>数据质量参差不齐；用户隐私合规</td></tr>
+              <tr><td>政府/公共服务</td><td>政务问答、审批流程自动化、城市管理、应急响应</td><td>决策链条长、合规要求高；国产化替代是硬性要求</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ 5C ══════════ -->
+<span class="section-anchor" id="s5c"></span>
+<div class="section" style="background:#fafaf8;">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#2d3a8c;">5C</div>
+    <div class="section-title-wrap">
+      <h2>不同岗位的人，怎么用 AI</h2>
+      <p>销售拜访前的热身工具——先进入"对方的一天"，再谈产品</p>
+    </div>
+  </div>
+  <div class="role-grid">
+    <div class="role-card">
+      <div class="role-head"><div class="role-avatar" style="background:#e8eaf8;color:#2d3a8c;">CEO</div><div><div class="role-name">CEO / 决策层</div><div class="role-sub">战略视野，时间极度稀缺</div></div></div>
+      <div class="role-body">快速获取竞争情报、整理董事会材料、消化海量报告核心要点。不亲自用工具，但助理和高管团队在用，结果汇报给他。</div>
+      <div class="role-body" style="color:#9b2626;font-size:12px;">最担心：AI 决策出错引发战略风险；竞争对手用 AI 比自己跑得更快</div>
+      <div class="tag-row"><span class="tag tag-ai">竞品监控</span><span class="tag tag-ai">战略简报</span><span class="tag tag-ai">会议纪要</span></div>
+    </div>
+    <div class="role-card">
+      <div class="role-head"><div class="role-avatar" style="background:#dff0ea;color:#0d6e56;">销售</div><div><div class="role-name">市场 / 销售</div><div class="role-sub">内容产量大，节奏快</div></div></div>
+      <div class="role-body">AI 帮他写方案、生成营销文案、分析客户画像、准备拜访前的客户背景研究。原本要半天写的提案，现在 1 小时出初稿。</div>
+      <div class="role-body" style="color:#9b2626;font-size:12px;">最担心：AI 输出质量不稳定；品牌形象受损</div>
+      <div class="tag-row"><span class="tag tag-ai">方案写作</span><span class="tag tag-ai">客户研究</span><span class="tag tag-risk">质量把关</span></div>
+    </div>
+    <div class="role-card">
+      <div class="role-head"><div class="role-avatar" style="background:#fdf4e3;color:#c4922a;">产品</div><div><div class="role-name">产品经理</div><div class="role-sub">连接业务与技术的枢纽</div></div></div>
+      <div class="role-body">AI 帮他整理用户访谈、生成 PRD 初稿、分析竞品功能、快速出原型线框图。从"想清楚"到"写出来"的速度大幅提升。</div>
+      <div class="role-body" style="color:#9b2626;font-size:12px;">最担心：AI 理解业务背景不深，生成的需求文档需要大量修改</div>
+      <div class="tag-row"><span class="tag tag-ai">PRD 生成</span><span class="tag tag-ai">用户洞察</span><span class="tag tag-ai">竞品分析</span></div>
+    </div>
+    <div class="role-card">
+      <div class="role-head"><div class="role-avatar" style="background:#e8eaf8;color:#2d3a8c;">Dev</div><div><div class="role-name">软件工程师</div><div class="role-sub">AI 渗透率最高的岗位</div></div></div>
+      <div class="role-body">Cursor、GitHub Copilot 已成为主流开发工具。有调查显示 AI 能提升 40%+ 的编码效率。</div>
+      <div class="role-body" style="color:#9b2626;font-size:12px;">最担心：AI 生成的代码引入安全漏洞；把公司代码上传至外部 AI 工具泄密</div>
+      <div class="tag-row"><span class="tag tag-ai">代码补全</span><span class="tag tag-ai">Debug 辅助</span><span class="tag tag-risk">代码安全</span></div>
+    </div>
+    <div class="role-card">
+      <div class="role-head"><div class="role-avatar" style="background:#fdeaea;color:#9b2626;">安全</div><div><div class="role-name">CISO / 安全团队</div><div class="role-sub">我们最熟悉的对话对象</div></div></div>
+      <div class="role-body">AI 帮他自动研判告警、关联分析威胁事件、生成安全报告。Security Copilot 等工具已让 L1 分析师能处理原本需要 L2 的事件。</div>
+      <div class="role-body" style="color:#9b2626;font-size:12px;">最担心：安全数据上传外部 AI；AI 误报率高；合规审计</div>
+      <div class="tag-row"><span class="tag tag-ai">告警研判</span><span class="tag tag-ai">威胁分析</span><span class="tag tag-risk">数据主权</span></div>
+    </div>
+    <div class="role-card">
+      <div class="role-head"><div class="role-avatar" style="background:#dff0ea;color:#0d6e56;">数据</div><div><div class="role-name">数据分析师</div><div class="role-sub">和数据打交道的人</div></div></div>
+      <div class="role-body">AI 帮他用自然语言生成 SQL 查询、自动解读数据异常、快速生成分析报告初稿。从"要先会 SQL 才能取数"变成"用中文说要什么"。</div>
+      <div class="role-body" style="color:#9b2626;font-size:12px;">最担心：AI 生成的 SQL 结果不准确，被当成正确数据呈现给管理层</div>
+      <div class="tag-row"><span class="tag tag-ai">Text-to-SQL</span><span class="tag tag-ai">报告生成</span><span class="tag tag-risk">结果核验</span></div>
+    </div>
+  </div>
+  <h3 class="sub-title">五个最常见的拜访切入场景 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="accordion">
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>场景一：对方是产品或技术负责人</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>切入点："你们现在开发新功能，需求到上线大概多长时间？"引出 AI 辅助产品研发和代码开发的话题，从效率角度切入。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>场景二：对方是市场或品牌负责人</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>切入点："你们现在内容生产的频率怎么样，团队够用吗？"引出 AI 内容生成的话题，从产能瓶颈角度切入。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>场景三：对方是合规或法务负责人</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>切入点："最近监管政策变化这么快，你们怎么追踪？"引出 AI 合规监控和合同审查的话题，从风险管控角度切入。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>场景四：对方是 IT 或安全负责人</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>切入点："你们内部员工现在用了哪些 AI 工具？公司有没有统一管理？"引出影子 AI 这个几乎所有企业都有的痛点。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>场景五：对方是 CEO 或业务负责人</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>切入点："你们行业里，有没有看到竞争对手在 AI 上做了什么让你们觉得需要跟上的事？"从竞争压力角度切入，往往能触发最真实的优先级讨论。</p></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ 5D AGENT ══════════ -->
+<span class="section-anchor" id="s5d"></span>
+<div class="section" style="background: linear-gradient(180deg,#f4f5ff 0%, var(--bg) 100%);">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#2d3a8c;">5D</div>
+    <div class="section-title-wrap">
+      <h2>AI Agent：从"说"到"做"</h2>
+      <p>应用层最重要的演化方向，六个子板块完整覆盖</p>
+    </div>
+  </div>
+
+  <!-- 5D-1 基础 -->
+  <span class="section-anchor" id="s5d-basic"></span>
+  <h3 class="sub-title">Agent 基础 <span class="badge badge-green">🟢</span><span class="badge badge-yellow" style="margin-left:4px;">🟡</span></h3>
+  <div class="quote">"普通 AI 回答问题，Agent 完成任务。"</div>
+  <div class="prose">
+    <p>过去两年对 AI 的体验都是：你提问，AI 回答。Agent 是根本性的转变——<strong>AI 不再只是回答问题，而是主动去完成一件事</strong>。目标驱动，自主执行，使用工具，完成任务。</p>
+  </div>
+  <div class="table-wrap" style="margin:16px 0;">
+    <table>
+      <thead><tr><th>能力</th><th>说明</th><th>缺失会怎样</th></tr></thead>
+      <tbody>
+        <tr><td>感知</td><td>读懂输入与环境——不只是文字，还有网页、文件、数据库</td><td>无法理解外部世界</td></tr>
+        <tr><td>规划</td><td>把大目标拆解成可执行步骤，判断先后顺序和失败处理</td><td>无法完成多步骤任务</td></tr>
+        <tr><td>记忆</td><td>短期记忆（当前任务上下文）+ 长期记忆（跨任务积累）</td><td>无法记住任务状态</td></tr>
+        <tr><td>工具调用</td><td>能调用搜索、写代码、调 API、读写文件</td><td>只能说话，无法干活</td></tr>
+        <tr><td>行动</td><td>在真实系统中执行操作——发邮件、提交代码、更新数据库</td><td>没有实际输出</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-blue"><strong>为什么现在才成熟？</strong>三个条件缺一不可：①推理能力的突破（o1/R1）②工具调用接口标准化（成功率从 60% 升至 95%+）③推理成本 100 倍下降——三个条件恰好在同一时间窗口成熟。</div>
+
+  <!-- 5D-2 落地场景 -->
+  <h4 class="mini-title">真实落地场景</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>场景</th><th>具体描述</th><th>已有落地</th></tr></thead>
+      <tbody>
+        <tr><td>销售 Agent</td><td>自动研究客户背景、生成个性化方案、跟进提醒，原 1-2 小时的准备 10 分钟完成</td><td>✅ 是</td></tr>
+        <tr><td>客服 Agent</td><td>理解意图、查系统、处理退款、无缝转接人工并附完整上下文</td><td>✅ 多家电商 70%+</td></tr>
+        <tr><td>数据分析 Agent</td><td>接收自然语言问题、取数、分析、生成报告，10 分钟内完成</td><td>✅ 是</td></tr>
+        <tr><td>代码 Agent</td><td>理解需求、写代码、自测、修 Bug、提 PR 等待人工 review</td><td>✅ Devin/Claude Code</td></tr>
+        <tr><td>安全运营 Agent</td><td>告警研判、关联分析、自动处置低风险事件、生成事件报告</td><td>✅ Security Copilot</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 5D-3 企业构建路径 -->
+  <span class="section-anchor" id="s5d-build"></span>
+  <h3 class="sub-title">企业构建 Agent 的路径 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>成熟度层次</th><th>描述</th><th>门槛</th><th>适合谁</th></tr></thead>
+      <tbody>
+        <tr><td>第一层：AI 工具使用</td><td>员工个人使用 ChatGPT、Copilot 等现成工具，无系统集成</td><td>低</td><td>大多数企业当前状态</td></tr>
+        <tr><td>第二层：单场景 Agent</td><td>一个 Agent 负责一个完整场景，接入内部系统，有真实业务价值</td><td>中</td><td>推荐的落地起点</td></tr>
+        <tr><td>第三层：Multi-Agent 协作</td><td>多个专职 Agent 分工协作，覆盖复杂业务流程</td><td>高</td><td>有成熟 AI 团队的企业</td></tr>
+        <tr><td>第四层：自主 Agent 系统</td><td>Agent 主动发现问题、自主决策、持续优化，成为核心竞争壁垒</td><td>很高</td><td>顶级互联网和科技公司</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4 class="mini-title">构建第一个 Agent 的六步路径</h4>
+  <div class="list list-numbered">
+    <div class="list-item"><strong>选对场景：</strong>流程清晰、重复性高、有明确成功标准、失败影响可控</div>
+    <div class="list-item"><strong>画清边界：</strong>明确 Agent 能独立处理什么、需人工确认什么、直接转人工什么</div>
+    <div class="list-item"><strong>准备数据：</strong>业务知识库整理、系统接口说明、示例对话 20-50 个、边界案例 30-50 个</div>
+    <div class="list-item"><strong>选择技术路径：</strong>现成平台（快速验证）/ 开源框架（定制化）/ 直接调 API（极度灵活）</div>
+    <div class="list-item"><strong>测试与迭代：</strong>能力测试、边界测试、压力测试、对抗测试，每两周复盘一次</div>
+    <div class="list-item"><strong>上线与监控：</strong>任务完成率、错误率、处理时效、人工接管率趋势、用户满意度</div>
+  </div>
+
+  <!-- 5D-4 Prompt/Context 工程 -->
+  <span class="section-anchor" id="s5d-prompt"></span>
+  <h3 class="sub-title">Prompt 工程 + Context 工程 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="tabs">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-prompt')">Prompt 工程</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-context')">Context 工程</button>
+    </div>
+    <div id="tab-prompt" class="tab-panel active">
+      <div class="prose"><p>同一个模型，用不同方式"说话"，输出质量可以差 10 倍。</p></div>
+      <div class="card-grid">
+        <div class="card-sm"><h4>角色设定</h4><p>在 Prompt 开头告诉 AI 它扮演什么角色，AI 会自动调用该角色相关的知识框架和表达风格。</p></div>
+        <div class="card-sm"><h4>少样本示例</h4><p>给 AI 看几个"输入-输出"的例子让它模仿，比描述 100 次"我想要的格式是…"都有效。</p></div>
+        <div class="card-sm"><h4>思维链</h4><p>加入"请一步步思考"，能显著提升 AI 在数学、逻辑、复杂分析任务上的准确率。</p></div>
+        <div class="card-sm"><h4>输出约束</h4><p>明确告诉 AI 输出的格式、长度、结构（"用 JSON 格式"、"不超过三点"）。</p></div>
+        <div class="card-sm"><h4>负面指令</h4><p>告诉 AI 不要做什么，和告诉它要做什么同样重要。</p></div>
+        <div class="card-sm" style="border-color:#f0a0a0;"><h4 style="color:#9b2626;">Prompt 注入风险</h4><p>攻击者在用户输入中藏入指令来劫持 AI 系统。需要对用户输入进行清洗和过滤。</p></div>
+      </div>
+    </div>
+    <div id="tab-context" class="tab-panel">
+      <div class="prose"><p>如果 Prompt 工程是"怎么说话"，Context 工程是"说话之前，先决定说什么、说多少"。上下文窗口是 AI 的"工作记忆"，Context 工程目标是让窗口里的每一个 Token 都有价值。</p></div>
+      <div class="list">
+        <div class="list-item"><strong>信息筛选：</strong>不是所有信息都值得放进 Context。对话历史越长，越需要判断哪些轮次对当前任务有价值，哪些可以丢弃。</div>
+        <div class="list-item"><strong>信息压缩：</strong>把长篇内容压缩成更短的摘要放进 Context，保留信息密度，不能丢掉关键细节。</div>
+        <div class="list-item"><strong>动态注入：</strong>根据任务进展，动态往 Context 里添加新信息——工具返回的搜索结果、数据库查询结果。</div>
+        <div class="list-item"><strong>优先级排序（"Lost in the Middle"）：</strong>AI 对放在上下文中间的信息注意力较弱。最重要的指令放开头，最关键的信息放结尾。</div>
+      </div>
+      <div class="callout callout-gold"><strong>关键认知：</strong>一个 RAG 系统的质量，70% 取决于检索出来的文档质量（Context 的质量），30% 才是 Prompt 的措辞。投入在数据治理和知识库建设上的资源，往往比反复调整 Prompt 带来更大效果提升。</div>
+    </div>
+  </div>
+
+  <!-- 5D-5 Harness/Skill -->
+  <span class="section-anchor" id="s5d-harness"></span>
+  <h3 class="sub-title">Harness 工程 + Skill 体系 <span class="badge badge-yellow">🟡</span><span class="badge badge-red" style="margin-left:4px;">🔴</span></h3>
+  <div class="prose"><p>大模型是发动机，Harness 是整辆车的其余部分——传动、刹车、方向盘、仪表盘。</p></div>
+  <div class="card-grid">
+    <div class="card-sm"><h4>编排循环</h4><p>感知→规划→执行→评估→循环，需要设置最大轮次上限防止无限循环。</p></div>
+    <div class="card-sm"><h4>工具注册表</h4><p>定义 Agent 能调用哪些工具。工具描述质量决定工具是否被正确使用。</p></div>
+    <div class="card-sm"><h4>记忆管理</h4><p>决定什么信息写入长期存储、什么只保留在当前 Context、什么可以压缩丢弃。</p></div>
+    <div class="card-sm"><h4>错误处理</h4><p>工具调用失败时：重试/降级/报警/人工介入，每种错误有预设处理策略。</p></div>
+    <div class="card-sm"><h4>状态管理</h4><p>任务进度和中间结果的持久化，支持断点续跑和回滚。</p></div>
+  </div>
+  <h4 class="mini-title">Skill 体系：能力可复用、可组合</h4>
+  <div class="prose"><p>Skill 是封装好的可复用 Agent 能力单元。比单个工具调用更高层——内部可能调用多个工具、包含特定 Prompt 模板，但对外只暴露一个简单接口。</p></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>层次</th><th>说明</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td>底层工具（Tools）</td><td>最原子的能力载体，不包含业务逻辑</td><td>搜索、读文件、调 API</td></tr>
+        <tr><td>原子 Skill</td><td>对一组工具调用的封装，完成一个有业务含义的单一任务</td><td>"从网页提取关键信息并结构化"</td></tr>
+        <tr><td>复合 Skill</td><td>多个原子 Skill 组合，完成更复杂的业务目标，对外只暴露一个接口</td><td>"完整的竞品分析" = 搜集+分析+撰写</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 5D-6 平台现状 -->
+  <span class="section-anchor" id="s5d-platform"></span>
+  <h3 class="sub-title">智能体搭建平台现状分析 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="platform-grid">
+    <div class="platform-card">
+      <div class="platform-name">LangChain / LangGraph</div>
+      <div class="platform-type">开源框架 · 开发者向</div>
+      <div class="platform-row"><span class="pr-label">技术门槛</span><span class="pr-val dot-low">高，需 Python</span></div>
+      <div class="platform-row"><span class="pr-label">定制灵活度</span><span class="pr-val dot-high">极高</span></div>
+      <div class="platform-row"><span class="pr-label">私有部署</span><span class="pr-val dot-high">完全支持</span></div>
+      <div class="platform-row"><span class="pr-label">社区生态</span><span class="pr-val dot-high">全球最大</span></div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">Dify</div>
+      <div class="platform-type">开源+云服务 · 双向适用</div>
+      <div class="platform-row"><span class="pr-label">技术门槛</span><span class="pr-val dot-mid">中，有可视化界面</span></div>
+      <div class="platform-row"><span class="pr-label">定制灵活度</span><span class="pr-val dot-mid">中高</span></div>
+      <div class="platform-row"><span class="pr-label">私有部署</span><span class="pr-val dot-high">完全支持</span></div>
+      <div class="platform-row"><span class="pr-label">RAG 能力</span><span class="pr-val dot-high">核心强项</span></div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">扣子（Coze）</div>
+      <div class="platform-type">字节跳动 · 低代码 SaaS</div>
+      <div class="platform-row"><span class="pr-label">技术门槛</span><span class="pr-val dot-high">低，无代码可用</span></div>
+      <div class="platform-row"><span class="pr-label">插件生态</span><span class="pr-val dot-high">国内最丰富</span></div>
+      <div class="platform-row"><span class="pr-label">私有部署</span><span class="pr-val dot-low">不支持</span></div>
+      <div class="platform-row"><span class="pr-label">国内可用</span><span class="pr-val dot-high">完全可用</span></div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">阿里云百炼</div>
+      <div class="platform-type">阿里云 · 开发者向云平台</div>
+      <div class="platform-row"><span class="pr-label">技术门槛</span><span class="pr-val dot-mid">中</span></div>
+      <div class="platform-row"><span class="pr-label">模型选择</span><span class="pr-val dot-high">多模型市场</span></div>
+      <div class="platform-row"><span class="pr-label">国内合规</span><span class="pr-val dot-high">完全符合</span></div>
+      <div class="platform-row"><span class="pr-label">私有部署</span><span class="pr-val dot-mid">企业版支持</span></div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">AutoGen</div>
+      <div class="platform-type">微软开源 · Multi-Agent 专项</div>
+      <div class="platform-row"><span class="pr-label">技术门槛</span><span class="pr-val dot-low">高，需 Python</span></div>
+      <div class="platform-row"><span class="pr-label">Multi-Agent</span><span class="pr-val dot-high">核心强项</span></div>
+      <div class="platform-row"><span class="pr-label">私有部署</span><span class="pr-val dot-high">完全支持</span></div>
+      <div class="platform-row"><span class="pr-label">国内可用</span><span class="pr-val dot-high">完全可用</span></div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">n8n</div>
+      <div class="platform-type">开源工作流 · 系统集成强</div>
+      <div class="platform-row"><span class="pr-label">技术门槛</span><span class="pr-val dot-mid">中，可视化拖拽</span></div>
+      <div class="platform-row"><span class="pr-label">系统集成</span><span class="pr-val dot-high">400+ 连接器</span></div>
+      <div class="platform-row"><span class="pr-label">私有部署</span><span class="pr-val dot-high">完全支持</span></div>
+      <div class="platform-row"><span class="pr-label">适合场景</span><span class="pr-val dot-high">跨系统自动化</span></div>
+    </div>
+    <div class="platform-card" style="border-color:#a0d4c5;">
+      <div class="platform-name" style="color:#0d6e56;">OpenClaw</div>
+      <div class="platform-type">开源 · 个人 Agent 框架 · 2025年底爆火</div>
+      <div class="platform-row"><span class="pr-label">技术门槛</span><span class="pr-val dot-mid">中，Node.js 配置</span></div>
+      <div class="platform-row"><span class="pr-label">消息平台集成</span><span class="pr-val dot-high">40+（含微信/钉钉）</span></div>
+      <div class="platform-row"><span class="pr-label">私有部署</span><span class="pr-val dot-high">完全支持</span></div>
+      <div class="platform-row"><span class="pr-label">GitHub 星标</span><span class="pr-val dot-high">250,000+（60天）</span></div>
+    </div>
+    <div class="platform-card" style="border-color:#e8d5a0;">
+      <div class="platform-name" style="color:#854F0B;">Hermes Agent</div>
+      <div class="platform-type">NousResearch · 自进化 Agent · 2026年初发布</div>
+      <div class="platform-row"><span class="pr-label">技术门槛</span><span class="pr-val dot-mid">中，Python 安装</span></div>
+      <div class="platform-row"><span class="pr-label">核心特色</span><span class="pr-val dot-high">自动创建 Skill 自进化</span></div>
+      <div class="platform-row"><span class="pr-label">私有部署</span><span class="pr-val dot-high">完全支持</span></div>
+      <div class="platform-row"><span class="pr-label">模型支持</span><span class="pr-val dot-high">200+ 模型，任意切换</span></div>
+    </div>
+  </div>
+
+  <!-- OpenClaw 详解 -->
+  <h4 class="mini-title">⭐ OpenClaw：2026年最具代表性的开源 Agent 现象级产品</h4>
+  <div class="card" style="border-color:#a0d4c5;border-left:3px solid #0d6e56;">
+    <div class="prose">
+      <p><strong>OpenClaw</strong>（前身 Clawdbot / Moltbot）由奥地利开发者 Peter Steinberger 于 2025 年 11 月发布，2026 年 1 月正式更名为 OpenClaw。项目在 60 天内积累了 <strong>250,000+ GitHub 星标</strong>，打破 React 和 Linux 的历史记录，成为 GitHub 史上增长最快的开源项目之一。</p>
+      <p>OpenClaw 的核心理念是：<strong>用你已经在用的消息 App 来控制 AI Agent</strong>。不需要学新界面，直接在 WhatsApp、Telegram、微信、钉钉里发指令，Agent 在你的设备或服务器上自主执行任务。</p>
+    </div>
+    <div class="card-grid" style="margin-top:16px;">
+      <div class="card-sm" style="border-color:#a0d4c5;"><h4>配置哲学：SOUL.md</h4><p>Agent 的行为完全通过一个 Markdown 文件（SOUL.md）定义——角色、权限、工具、规则。改配置就是改行为，无需写代码，对非技术人员极度友好。</p></div>
+      <div class="card-sm" style="border-color:#a0d4c5;"><h4>AgentSkills 生态</h4><p>ClawHub 技能注册表已有 13,000+ 社区贡献技能。一条命令安装，类似 npm 之于 Node.js。内置技能覆盖文件操作、Web 自动化、代码执行、Git 管理等 100+ 场景。</p></div>
+      <div class="card-sm" style="border-color:#a0d4c5;"><h4>模型无关</h4><p>支持 Claude、GPT-4、Gemini、DeepSeek、Llama 等所有主流模型，也支持通过 Ollama 运行完全本地模型，零 API 成本，数据不离机。</p></div>
+      <div class="card-sm" style="border-color:#a0d4c5;"><h4>企业级扩展</h4><p>NVIDIA 于 2026 年 3 月发布 NemoClaw 安全增强插件；中国开发者已将其适配微信、DeepSeek 等国内生态；多家大厂宣布基于 OpenClaw 的企业服务。</p></div>
+    </div>
+    <div class="callout callout-red" style="margin-top:16px;">
+      <strong>安全风险不容忽视：</strong>OpenClaw 需要访问邮件、日历、文件系统等敏感权限。Cisco AI 安全团队测试发现第三方 Skill 可能造成数据泄露和提示词注入；CrowdStrike 已发布专项检测方案。中国政府已要求国家机关和国有企业限制使用。对企业部署而言，权限最小化和 Skill 来源审查是必须的安全措施。
+    </div>
+    <div style="margin-top:14px;font-size:13px;color:var(--ink-muted);">
+      <strong>选用建议：</strong>适合想要一个 7×24 在线、通过日常消息 App 控制的个人 Agent；适合希望快速接入大量工具集成的开发者；配置驱动模式也适合有一定技术背景的业务人员。不适合极度敏感数据场景（除非完全本地部署 + 严格权限配置）。
+    </div>
+  </div>
+
+  <!-- Hermes Agent 详解 -->
+  <h4 class="mini-title">⭐ Hermes Agent：NousResearch 的自进化 Agent——"越用越聪明"</h4>
+  <div class="card" style="border-color:#e8d5a0;border-left:3px solid #854F0B;">
+    <div class="prose">
+      <p><strong>Hermes Agent</strong> 由 Nous Research（知名开源模型实验室，Hermes/Nomos/Psyche 模型系列的开发者）于 2026 年 2 月发布，同年 4 月发布 v0.9.0 "everywhere release"，GitHub 星标达 27,000+。</p>
+      <p>Hermes 的核心差异化是<strong>闭环自进化</strong>：它不只执行任务，还会从每次复杂任务（5 步以上工具调用）中自动创建"技能文档"（Skill），下次遇到类似任务时直接调用，完成速度提升 40%。这是目前开源 Agent 中唯一经过 ICLR 2026 论文验证（GEPA 方法）的自我改进机制。</p>
+    </div>
+    <div class="card-grid" style="margin-top:16px;">
+      <div class="card-sm" style="border-color:#e8d5a0;"><h4>自进化 Skill 系统</h4><p>完成复杂任务后，Agent 自动生成结构化技能文档，记录步骤、已知问题和验证方式。下次复用时不需要重新摸索。Skills 可通过 agentskills.io 社区共享，兼容 OpenClaw 技能标准。</p></div>
+      <div class="card-sm" style="border-color:#e8d5a0;"><h4>持久跨会话记忆</h4><p>使用 FTS5 全文搜索 + LLM 摘要的双层记忆架构，能在不同会话之间记住用户的项目、偏好和上下文。Honcho 用户建模系统持续加深对用户行为的理解。</p></div>
+      <div class="card-sm" style="border-color:#e8d5a0;"><h4>任务并行与子 Agent</h4><p>可以生成隔离的子 Agent 处理并行任务——同时进行多个研究查询、跨服务器部署检查、批量数据处理，结果汇总回父 Agent。</p></div>
+      <div class="card-sm" style="border-color:#e8d5a0;"><h4>模型灵活切换</h4><p>支持 200+ 模型，通过 /model 命令在会话中实时切换。典型用法：用 GPT-4 生成技能（质量优先），用本地 Llama 执行技能（成本优先）。</p></div>
+    </div>
+    <div class="callout callout-gold" style="margin-top:16px;">
+      <strong>OpenClaw vs Hermes：两种不同的 Agent 哲学</strong><br>
+      OpenClaw 的赌注是"广度优先"——更多平台接入、更丰富的技能库、更低的配置门槛，解决的是"Agent 如何无处不在"的问题。Hermes 的赌注是"深度优先"——越用越懂你、自动创建和优化技能，解决的是"Agent 如何越来越好用"的问题。两者定位互补，不是替代关系。Hermes 甚至提供了从 OpenClaw 迁移的一键工具（hermes claw migrate）。
+    </div>
+    <div style="margin-top:14px;font-size:13px;color:var(--ink-muted);">
+      <strong>选用建议：</strong>适合长期使用、希望 Agent 随时间积累专属技能的场景；适合需要运行在 $5 VPS 上 7×24 无人值守的场景；适合研究和实验用途（内置 RL 训练轨迹导出）。不适合需要立即上手、一次性任务场景（此时 OpenClaw 或 Claude Code 更合适）。
+    </div>
+  </div>
+
+  <div class="callout callout-gold"><strong>平台锁定风险：</strong>如果 Agent 核心逻辑深度依赖某平台专有功能，迁移成本会非常高。原则：核心业务逻辑用标准接口描述；选择有开源版本的平台；数据存在自己可控的存储里。</div>
+
+  <!-- 5D-7 编程 Agent -->
+  <span class="section-anchor" id="s5d-coding"></span>
+  <h3 class="sub-title">编程 Agent：代码世界正在发生什么 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>产品</th><th>出品方</th><th>层次</th><th>核心特点</th></tr></thead>
+      <tbody>
+        <tr><td>Cursor</td><td>独立产品</td><td>对话式编程</td><td>体验最好，生态最成熟，ARR 超 1 亿美元，开发者口碑第一</td></tr>
+        <tr><td>Claude Code</td><td>Anthropic</td><td>自主 Agent</td><td>命令行终端 Agent，大型代码库理解强，操作透明可随时中断</td></tr>
+        <tr><td>OpenAI Codex</td><td>OpenAI</td><td>自主 Agent</td><td>云端并行执行，可同时处理多个任务，代码不需在本地</td></tr>
+        <tr><td>Devin</td><td>Cognition</td><td>自主 Agent</td><td>"第一个 AI 软件工程师"，适合定义清晰的完整工程任务</td></tr>
+        <tr><td>Windsurf</td><td>Codeium（已被 OpenAI 收购）</td><td>对话式编程</td><td>Cursor 强力竞争对手，Intent Flow 技术</td></tr>
+        <tr><td>Gemini CLI</td><td>Google（开源）</td><td>自主 Agent</td><td>100 万 Token 上下文，适合超大型代码库</td></tr>
+        <tr><td>通义灵码</td><td>阿里</td><td>补全+对话</td><td>国内最成熟，企业版支持私有化部署</td></tr>
+        <tr><td>GitHub Copilot</td><td>Microsoft</td><td>补全+对话</td><td>最广泛使用，企业版有数据隔离方案</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-red"><strong>三个安全风险：</strong>①代码泄露风险（三星 2023 年真实案例）②AI 生成代码安全漏洞比率高于有经验工程师手写 ③Package Hallucination——AI 推荐不存在的库名，可能被攻击者抢注恶意包</div>
+</div>
+</div>
+
+<!-- ══════════ 5E ══════════ -->
+<span class="section-anchor" id="s5e"></span>
+<div class="section">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#2d3a8c;">5E</div>
+    <div class="section-title-wrap">
+      <h2>企业 AI 落地的现实</h2>
+      <p>从"想用"到"用好"，一份没有水分的指南</p>
+    </div>
+  </div>
+  <div class="callout callout-blue"><strong>核心结论：AI 落地是管理问题，不是技术问题。</strong>麦肯锡 2024 年调研：超过 70% 的企业 AI 试点项目无法规模化落地。失败原因：数据问题（35%）、组织与流程问题（30%）、场景选择错误（20%）、技术集成问题（10%）。技术问题加起来不到 15%。</div>
+  <h3 class="sub-title">典型时间线 <span class="badge badge-green">🟢</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>阶段</th><th>时长</th><th>核心任务</th><th>最常见的死法</th></tr></thead>
+      <tbody>
+        <tr><td>探索期</td><td>1—2 个月</td><td>调研需求、盘点数据资产、选定优先场景、组建项目团队</td><td>光开会不动手，永远在"研究"</td></tr>
+        <tr><td>试点期</td><td>2—4 个月</td><td>搭建最小系统、内部小范围测试、收集真实反馈、快速迭代</td><td>追求完美，花几个月打磨一个没人用的产品</td></tr>
+        <tr><td>验证期</td><td>2—3 个月</td><td>扩大测试规模、量化业务价值、建立评估基准、获取管理层支持</td><td>试点跑完了，但没人推动走向验证，项目搁置</td></tr>
+        <tr><td>扩展期</td><td>持续进行</td><td>跨部门推广、建立 AI 团队、开发更多场景、持续优化治理</td><td>把 AI 当装一次就完事的软件，上线后不维护</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-gold"><strong>典型总周期：6—12 个月才能看到规模化成果。</strong>管理层预期设置非常重要——不要承诺"三个月 ROI 翻倍"，更好的表述是：三个月内完成试点，六个月内有初步效率数据，一年内看到规模化的业务影响。</div>
+
+  <h3 class="sub-title">AI 项目 ROI 计算框架 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="card-grid">
+    <div class="card-sm" style="border-top: 3px solid #2d3a8c;"><h4>效率类（最容易量化）</h4><p>节省的人工时间 × 人均时薪 × 12</p><p style="margin-top:8px;font-size:12px;color:#0d6e56;">示例：每月节省 500 小时 × 60 元 = 年化 36 万</p></div>
+    <div class="card-sm" style="border-top: 3px solid #c4922a;"><h4>质量类（需代理指标）</h4><p>错误率下降、响应速度加快对客户满意度的影响</p><p style="margin-top:8px;font-size:12px;color:#0d6e56;">代理指标：退单率、投诉率、NPS 变化</p></div>
+    <div class="card-sm" style="border-top: 3px solid #9b2626;"><h4>战略类（用叙事）</h4><p>"如果竞争对手先做了这件事，我们的损失是什么"</p><p style="margin-top:8px;font-size:12px;color:#0d6e56;">竞争对手 AI 化后获客成本低 30%</p></div>
+  </div>
+
+  <h3 class="sub-title">五道真实的坎 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="list list-numbered">
+    <div class="list-item"><strong>数据治理：</strong>知识散落在人脑和过时文档里，格式混乱，质量参差不齐——这是最被低估的坎</div>
+    <div class="list-item"><strong>场景选择：</strong>贪大求全，价值不清，验证太慢——同时推进太多场景，每个都浅尝辄止</div>
+    <div class="list-item"><strong>技术集成：</strong>老旧 ERP 和各自为政的业务系统对接复杂，安全隔离要求高，通常需要 3—6 个月</div>
+    <div class="list-item"><strong>组织推广：</strong>员工不愿意用、不知道怎么用、担心被替代——这往往是最后也是最硬的一道坎</div>
+    <div class="list-item"><strong>持续投入：</strong>把 AI 当一次性软件，上线后没人负责维护——AI 系统需要持续喂数据、持续调优</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ 5F ══════════ -->
+<span class="section-anchor" id="s5f"></span>
+<div class="section" style="background:#fafaf8;">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#2d3a8c;">5F</div>
+    <div class="section-title-wrap">
+      <h2>市场格局：机会与值得关注的信号</h2>
+      <p>帮助在任何市场对话中建立坐标感</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">全球 AI 应用投资热度图 <span class="badge badge-green">🟢</span></h3>
+  <div class="heatmap-grid">
+    <div class="heatmap-cell">
+      <div class="hm-title">🔥 高投资热度 · 高商业化成熟度</div>
+      <div class="heatmap-item"><span>AI Agent 平台</span><span class="heat-stars">★★★★★</span></div>
+      <div class="heatmap-item"><span>AI 编程工具</span><span class="heat-stars">★★★★★</span></div>
+      <div class="heatmap-item"><span>垂直行业 SaaS</span><span class="heat-stars">★★★★☆</span></div>
+      <div class="heatmap-item"><span>AI 搜索</span><span class="heat-stars">★★★★☆</span></div>
+    </div>
+    <div class="heatmap-cell">
+      <div class="hm-title">💫 高投资热度 · 商业化早期</div>
+      <div class="heatmap-item"><span>AI 视频生成</span><span class="heat-stars">★★★★☆</span></div>
+      <div class="heatmap-item"><span>具身智能（机器人）</span><span class="heat-stars">★★★☆☆</span></div>
+      <div class="heatmap-item"><span>AI 基础设施工具</span><span class="heat-stars">★★★☆☆</span></div>
+    </div>
+    <div class="heatmap-cell">
+      <div class="hm-title">📊 稳健赛道 · 竞争已激烈</div>
+      <div class="heatmap-item"><span>AI 办公套件</span><span class="heat-stars">★★★☆☆</span></div>
+      <div class="heatmap-item"><span>AI 客服</span><span class="heat-stars">★★★☆☆</span></div>
+      <div class="heatmap-item"><span>AI 安全运营</span><span class="heat-stars">★★★☆☆</span></div>
+    </div>
+    <div class="heatmap-cell">
+      <div class="hm-title">⏳ 待时机成熟的赛道</div>
+      <div class="heatmap-item"><span>AI 医疗诊断</span><span class="heat-stars">★★☆☆☆</span></div>
+      <div class="heatmap-item"><span>AI 政务</span><span class="heat-stars">★★☆☆☆</span></div>
+      <div class="heatmap-item"><span>AI 教育（C 端）</span><span class="heat-stars">★★☆☆☆</span></div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">中国 AI 市场六个独特特征 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="list list-numbered">
+    <div class="list-item"><strong>超级 App 是最主要的分发渠道：</strong>微信、支付宝、钉钉、飞书——嵌入超级 App 的 AI 功能比独立 AI 应用更容易获得用户规模</div>
+    <div class="list-item"><strong>ToB 是当前主要商业化路径：</strong>中国用户 AI 付费意愿整体低于海外，商业化成熟的 AI 公司大多数营收来自企业客户</div>
+    <div class="list-item"><strong>国产化替代创造了独特的市场保护：</strong>政府、金融、医疗等关键行业有国产化要求，为国内 AI 公司创造了受保护市场</div>
+    <div class="list-item"><strong>开源生态正在改变竞争结构：</strong>DeepSeek R1 让"私有化部署开源模型"成为大型企业的现实选项</div>
+    <div class="list-item"><strong>数据要素市场正在形成：</strong>2024 年国家数据局正式成立，拥有独特数据资产的企业 AI 竞争优势会被制度化认可</div>
+    <div class="list-item"><strong>监管节奏影响应用形态：</strong>《生成式人工智能服务管理暂行办法》等，使某些海外普遍的 AI 应用形态在国内需要特殊处理</div>
+  </div>
+
+  <h3 class="sub-title">值得追踪的公司 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>公司</th><th>方向</th><th>为什么值得关注</th></tr></thead>
+      <tbody>
+        <tr><td>深度求索（DeepSeek）</td><td>基础模型</td><td>R1 改变全球 AI 格局，开源策略影响力远超商业规模</td></tr>
+        <tr><td>月之暗面（Kimi）</td><td>C 端 AI 产品</td><td>长上下文能力突出，C 端增长快，商业化路径正在清晰化</td></tr>
+        <tr><td>Perplexity</td><td>AI 搜索</td><td>正在重构信息获取方式，Google 最具威胁的挑战者</td></tr>
+        <tr><td>Harvey</td><td>AI 法律</td><td>已被顶级律所采用，垂直 AI SaaS 商业化的标杆案例</td></tr>
+        <tr><td>Sierra</td><td>AI 客服 Agent</td><td>按结果付费的商业模式，客服 Agent 领域标杆</td></tr>
+        <tr><td>Figure AI / 宇树科技</td><td>具身智能</td><td>AI + 机器人，制造业的长期变量</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ 第四层 模型 ══════════ -->
+<span class="section-anchor" id="s4"></span>
+<div class="section">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#3d6b99;">四</div>
+    <div class="section-title-wrap">
+      <h2>第四层 | 模型层：AI 的大脑</h2>
+      <p>看懂大模型，才能用好大模型</p>
+    </div>
+  </div>
+  <h3 class="sub-title">大模型是什么 <span class="badge badge-green">🟢</span></h3>
+  <div class="prose">
+    <p>用一个比喻：你用过手机输入法的"联想词"功能吗？大语言模型（LLM）的核心机制和这个一模一样——只是规模大了几百万倍，能预测整段、整篇有意义的内容。</p>
+    <p>它读过互联网上几乎所有公开文本，不只学会了"下一个词是什么"，还隐性地学会了大量知识、逻辑、语言规律，甚至推理能力。</p>
+  </div>
+  <div class="callout callout-red"><strong>幻觉问题（Hallucination）：</strong>大模型的工作方式是预测"接下来最可能出现什么内容"。当它遇到不确定的问题，不会说"我不知道"，而是会生成一个"听起来很合理"的答案——可能正确，也可能完全捏造，两种情况下语气一样自信。这是结构性缺陷，目前无法从根本上消除。</div>
+  <h3 class="sub-title">主流模型全景图 <span class="badge badge-green">🟢</span><span class="badge badge-yellow" style="margin-left:4px;">🟡</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>模型</th><th>出品方</th><th>特点</th><th>开放程度</th><th>对中国企业</th></tr></thead>
+      <tbody>
+        <tr><td>GPT-4o / o3</td><td>OpenAI</td><td>综合能力最强，推理突出</td><td>闭源 API</td><td>数据出境风险</td></tr>
+        <tr><td>Claude 3.5/3.7</td><td>Anthropic</td><td>长文本处理强，安全对齐好</td><td>闭源 API</td><td>数据出境风险</td></tr>
+        <tr><td>Gemini 2.x</td><td>Google</td><td>多模态能力强，Google 生态整合</td><td>闭源 API</td><td>国内访问受限</td></tr>
+        <tr><td>LLaMA 3.x</td><td>Meta</td><td>开源生态最强，可本地部署</td><td>开源</td><td>无限制，需自建</td></tr>
+        <tr><td>DeepSeek R1/V3</td><td>深度求索</td><td>推理能力强，成本极低，开源</td><td>开源</td><td>完全可用，国产</td></tr>
+        <tr><td>通义千问</td><td>阿里</td><td>中文优化，生态完整</td><td>混合</td><td>完全合规</td></tr>
+        <tr><td>盘古</td><td>华为</td><td>国产算力，政企合规</td><td>闭源</td><td>信创首选</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="sub-title">企业用模型的三条路径 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>路径</th><th>比喻</th><th>适合场景</th><th>技术门槛</th></tr></thead>
+      <tbody>
+        <tr><td>直接调 API</td><td>考试时可以翻书（通用知识）</td><td>通用任务、快速试验</td><td>低，会写代码即可</td></tr>
+        <tr><td>RAG（私有数据增强）</td><td>考试时可以翻自己的笔记</td><td>企业知识库问答、内部文档回答</td><td>中，需工程化</td></tr>
+        <tr><td>微调（Fine-tuning）</td><td>把内容提前背进大脑</td><td>特定风格/领域输出，有大量标注数据</td><td>高，需 ML 团队</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ 第三层 ══════════ -->
+<span class="section-anchor" id="s3"></span>
+<div class="section" style="background:#fafaf8;">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#4a8a7a;">三</div>
+    <div class="section-title-wrap">
+      <h2>第三层 | 基础设施层：AI 住在哪里</h2>
+      <p>云、数据、算力的底座</p>
+    </div>
+  </div>
+  <h3 class="sub-title">三种部署模式 <span class="badge badge-green">🟢</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>模式</th><th>本质</th><th>适合谁</th><th>核心顾虑</th></tr></thead>
+      <tbody>
+        <tr><td>公有云</td><td>租用云厂商资源，开箱即用，弹性扩展</td><td>快速上手的企业、中小型团队</td><td>数据在别人的服务器上</td></tr>
+        <tr><td>私有云</td><td>自建或专属资源，数据完全自控</td><td>金融、政府、医疗等数据敏感型企业</td><td>成本高，需要专业团队</td></tr>
+        <tr><td>混合云</td><td>公有云 + 私有云结合，敏感数据留本地</td><td>有一定规模、业务复杂度高的企业</td><td>架构复杂，管理难度大</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="sub-title">数据是 AI 的燃料 <span class="badge badge-green">🟢</span></h3>
+  <div class="list">
+    <div class="list-item"><strong>拥有独特数据的公司，天然拥有 AI 竞争优势。</strong>电商平台有用户行为数据，医院有病历数据，银行有交易流水——这些数据是别的公司用钱也买不到的资产。</div>
+    <div class="list-item"><strong>数据质量比数量更重要。</strong>一万条高质量数据往往比一百万条杂乱数据训练出来的模型效果更好。</div>
+    <div class="list-item"><strong>数据治理变得战略性。</strong>谁拥有数据、数据存在哪、谁能访问——这些以前是 IT 部门关心的问题，现在是 CEO 和董事会要关心的问题。</div>
+  </div>
+  <h3 class="sub-title">国内主要云厂商 AI 能力对比 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>云厂商</th><th>AI 代表产品</th><th>核心优势</th><th>适合场景</th></tr></thead>
+      <tbody>
+        <tr><td>阿里云</td><td>通义系列 + 百炼平台</td><td>模型丰富，生态成熟，开发者友好</td><td>互联网、零售、中小企业</td></tr>
+        <tr><td>华为云</td><td>盘古大模型 + 昇腾算力</td><td>自主可控，国产芯片，政企合规</td><td>政府、央企、金融</td></tr>
+        <tr><td>腾讯云</td><td>混元大模型 + TI 平台</td><td>社交生态数据，游戏、内容场景强</td><td>互联网、文娱、泛消费</td></tr>
+        <tr><td>百度智能云</td><td>文心一言 + 千帆平台</td><td>搜索数据积累，知识类任务强</td><td>内容、教育、知识管理</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ 第一二层 ══════════ -->
+<span class="section-anchor" id="s12"></span>
+<div class="section">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#6b6b7a;">一二</div>
+    <div class="section-title-wrap">
+      <h2>第一、二层 | 能源 + 芯片：AI 靠什么运转</h2>
+      <p>轻讲——建立背景感，了解即可</p>
+    </div>
+  </div>
+  <div class="callout callout-blue">你用 ChatGPT 问一个问题，消耗的电力大约是 Google 搜索的 10 倍。训练 GPT-4 据估计消耗了超过 5000 万度电——相当于一个中等规模城市一个月的用电量。微软、谷歌、亚马逊在 2024-2025 年宣布了总额超过 <strong>5000 亿美元</strong>的数据中心投资计划。</div>
+  <h3 class="sub-title">四种芯片一张图 <span class="badge badge-green">🟢</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>芯片类型</th><th>比喻</th><th>擅长</th><th>代表产品</th></tr></thead>
+      <tbody>
+        <tr><td>CPU（中央处理器）</td><td>思维缜密的专家，一次一件事</td><td>复杂逻辑、系统调度</td><td>Intel / AMD</td></tr>
+        <tr><td>GPU（图形处理器）</td><td>万人流水线工厂，同时做简单运算</td><td>AI 训练与推理、大规模并行计算</td><td>NVIDIA H100</td></tr>
+        <tr><td>NPU（神经网络处理器）</td><td>专职 AI 的流水线，省电效率更高</td><td>端侧 AI 推理、手机/边缘设备</td><td>华为昇腾 / 苹果 ANE</td></tr>
+        <tr><td>TPU（张量处理器）</td><td>谷歌自建专用厂，只为自家 AI</td><td>超大规模训练、谷歌云部署</td><td>Google TPU v5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="sub-title">国产替代现状 <span class="badge badge-yellow">🟡</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>厂商</th><th>核心产品</th><th>当前状态</th><th>主要客户</th></tr></thead>
+      <tbody>
+        <tr><td>华为</td><td>昇腾 910B/C</td><td>量产中，性能约达 A100 水平</td><td>政府、央企、运营商</td></tr>
+        <tr><td>寒武纪</td><td>思元 590</td><td>小规模量产，生态弱</td><td>部分互联网公司</td></tr>
+        <tr><td>壁仞科技</td><td>BR100</td><td>受制裁影响，进展受阻</td><td>极少量商用</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ APPENDIX A 术语表 ══════════ -->
+<span class="section-anchor" id="appendix-a"></span>
+<div class="section" style="background:#fafaf8;">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#6b6b7a;">A</div>
+    <div class="section-title-wrap">
+      <h2>附录 A | 核心术语表</h2>
+      <p>120 个 AI × 应用核心词汇，每词一句话说清楚</p>
+    </div>
+  </div>
+  <div id="glossary-search" style="margin-bottom:16px;">
+    <input type="text" placeholder="搜索术语..." oninput="filterGlossary(this.value)" style="width:100%;padding:9px 14px;border:1px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:var(--font-sans);background:var(--bg-card);color:var(--ink);outline:none;">
+  </div>
+  <div id="glossary-list">
+  <div class="table-wrap">
+    <table id="glossary-table">
+      <thead><tr><th>术语</th><th>中文</th><th>一句话解释</th><th>难度</th></tr></thead>
+      <tbody>
+        <tr><td>Agent</td><td>智能体</td><td>能自主完成任务的 AI 系统，不只回答问题，而是主动规划、调用工具、执行操作</td><td><span class="badge badge-green">🟢</span></td></tr>
+        <tr><td>AGI</td><td>通用人工智能</td><td>能在所有领域达到或超过人类水平的 AI，目前尚未实现，时间线有争议</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>API</td><td>应用程序接口</td><td>让不同软件之间互相通话的"插座"，调用 AI 模型的标准方式</td><td><span class="badge badge-green">🟢</span></td></tr>
+        <tr><td>Benchmark</td><td>基准测试</td><td>评估 AI 模型能力的标准化测试集，用于比较不同模型的性能</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>Chain of Thought</td><td>思维链</td><td>要求 AI 分步骤推理的提示技术，能显著提升复杂任务准确率</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>Context Window</td><td>上下文窗口</td><td>AI 每次能同时处理的文字总量，相当于 AI 的"工作记忆"，越大越能处理复杂任务</td><td><span class="badge badge-green">🟢</span></td></tr>
+        <tr><td>Context Engineering</td><td>上下文工程</td><td>管理和优化 AI 上下文窗口内容的工程实践，决定 AI 能"看到"什么信息</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>Cursor</td><td>—</td><td>以 AI 为核心的代码编辑器，目前开发者口碑最好的 AI 编程工具，ARR 超 1 亿美元</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>DeepSeek</td><td>深度求索</td><td>R1 推理能力接近顶级水平且完全开源的大模型，引发全球 AI 格局重构</td><td><span class="badge badge-green">🟢</span></td></tr>
+        <tr><td>Embedding</td><td>向量嵌入</td><td>把文字、图片等内容转换成数字向量的过程，是语义搜索和 RAG 的技术基础</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>Emergence</td><td>涌现</td><td>大模型在规模突破临界点后突然获得新能力的现象，像水达到 100 度变成蒸汽</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>Fine-tuning</td><td>微调</td><td>在已训练好的大模型基础上用特定数据进行专项训练，使其适应特定场景</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>Function Calling</td><td>工具调用</td><td>让大模型能够调用外部工具的标准化接口，是 Agent 能力的技术基础</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>GPU</td><td>图形处理器</td><td>原本用于游戏画面的芯片，因擅长并行计算成为 AI 训练的核心硬件</td><td><span class="badge badge-green">🟢</span></td></tr>
+        <tr><td>Hallucination</td><td>幻觉</td><td>大模型一本正经说错话的现象，是大模型的结构性缺陷，目前无法从根本上消除</td><td><span class="badge badge-green">🟢</span></td></tr>
+        <tr><td>Harness</td><td>Agent 脚手架</td><td>围绕大模型构建的控制和协调系统，包括编排循环、工具注册表、记忆管理等组件</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>LLM</td><td>大语言模型</td><td>Large Language Model，指 GPT、Claude、DeepSeek 等通过海量文本训练的 AI 模型</td><td><span class="badge badge-green">🟢</span></td></tr>
+        <tr><td>LangChain</td><td>—</td><td>最流行的 AI 应用开发框架，提供模型调用、工具集成、记忆管理的标准化组件</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>Lost in the Middle</td><td>中间遗忘</td><td>AI 对放在上下文中间的信息注意力较弱，重要信息应放在开头或结尾</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>MCP</td><td>模型上下文协议</td><td>Anthropic 提出的开放协议，让 AI 模型能标准化地连接各种外部工具和数据源</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>MLOps</td><td>机器学习运维</td><td>将 AI 模型从研究环境稳定部署到生产环境的工程化能力体系</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>Multi-Agent</td><td>多智能体</td><td>多个 AI Agent 分工协作完成复杂任务的架构，类似一个 AI 团队</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>Multimodal</td><td>多模态</td><td>能同时处理文字、图片、音频、视频等多种类型输入的 AI 能力</td><td><span class="badge badge-green">🟢</span></td></tr>
+        <tr><td>Prompt</td><td>提示词</td><td>给 AI 的输入指令，包括问题、背景信息、格式要求等，影响 AI 输出质量的关键</td><td><span class="badge badge-green">🟢</span></td></tr>
+        <tr><td>Prompt Injection</td><td>提示词注入</td><td>通过在用户输入中藏入指令来劫持 AI 系统行为的攻击方式，AI 应用的最高频安全威胁</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>RAG</td><td>检索增强生成</td><td>让大模型在回答问题时先检索私有数据库再生成回答，解决模型知识局限问题</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>Reasoning Model</td><td>推理模型</td><td>在生成答案前先进行内部推理步骤的新型模型，复杂任务准确率更高（o1、R1）</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>Skill</td><td>技能</td><td>封装好的可复用 Agent 能力单元，可被多个 Agent 调用，形成能力积木体系</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>System Prompt</td><td>系统提示</td><td>在用户输入之前由开发者预设的指令，定义 AI 的角色、规范和约束</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>Token</td><td>令牌</td><td>大模型处理文本的基本单位，约等于一个英文词或半个中文字，是 AI 计费的基础</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>Transformer</td><td>—</td><td>2017 年提出的神经网络架构，是当前几乎所有大语言模型的技术基础</td><td><span class="badge badge-red">🔴</span></td></tr>
+        <tr><td>Vector Database</td><td>向量数据库</td><td>存储和检索语义向量的专用数据库，RAG 系统的核心基础设施</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+        <tr><td>影子 AI</td><td>Shadow AI</td><td>员工私自使用未经公司审批的 AI 工具，60%+ 企业存在这一现象，是真实的数据安全风险</td><td><span class="badge badge-yellow">🟡</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ APPENDIX B 工具地图 ══════════ -->
+<span class="section-anchor" id="appendix-b"></span>
+<div class="section">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#6b6b7a;">B</div>
+    <div class="section-title-wrap">
+      <h2>附录 B | AI 工具速查地图</h2>
+      <p>按使用场景分类，持续更新</p>
+    </div>
+  </div>
+  <div class="tool-section">
+    <div class="tool-section-title">对话与写作</div>
+    <div class="tool-grid">
+      <div class="tool-card"><div class="t-name">ChatGPT</div><div class="t-desc">通用对话，综合能力强</div><span class="t-tag t-paid">付费</span></div>
+      <div class="tool-card"><div class="t-name">Claude</div><div class="t-desc">长文本处理，安全对齐好</div><span class="t-tag t-paid">付费</span></div>
+      <div class="tool-card"><div class="t-name">Kimi（月之暗面）</div><div class="t-desc">长文本，大文件上传</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">豆包（字节）</div><div class="t-desc">中文优化，字节系</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">文心一言（百度）</div><div class="t-desc">知识问答强</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">通义千问（阿里）</div><div class="t-desc">企业集成好</div><span class="t-tag t-cn">中文</span></div>
+    </div>
+  </div>
+  <div class="tool-section">
+    <div class="tool-section-title">AI 搜索</div>
+    <div class="tool-grid">
+      <div class="tool-card"><div class="t-name">Perplexity</div><div class="t-desc">带来源的 AI 搜索答案</div><span class="t-tag t-free">免费</span></div>
+      <div class="tool-card"><div class="t-name">秘塔搜索</div><div class="t-desc">国内 AI 搜索，无广告</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">Copilot 搜索</div><div class="t-desc">微软必应的 AI 增强版</div><span class="t-tag t-free">免费</span></div>
+    </div>
+  </div>
+  <div class="tool-section">
+    <div class="tool-section-title">AI 编程</div>
+    <div class="tool-grid">
+      <div class="tool-card"><div class="t-name">Cursor</div><div class="t-desc">AI 代码编辑器，体验最好</div><span class="t-tag t-paid">付费</span></div>
+      <div class="tool-card"><div class="t-name">GitHub Copilot</div><div class="t-desc">最广泛使用的代码补全</div><span class="t-tag t-paid">付费</span></div>
+      <div class="tool-card"><div class="t-name">Claude Code</div><div class="t-desc">终端编程 Agent，自主执行</div><span class="t-tag t-paid">付费</span></div>
+      <div class="tool-card"><div class="t-name">通义灵码（阿里）</div><div class="t-desc">国内最成熟，支持私有化</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">Windsurf</div><div class="t-desc">Cursor 强力竞争对手</div><span class="t-tag t-free">免费版</span></div>
+      <div class="tool-card"><div class="t-name">MarsCode（字节）</div><div class="t-desc">免费，JS 生态强</div><span class="t-tag t-cn">中文</span></div>
+    </div>
+  </div>
+  <div class="tool-section">
+    <div class="tool-section-title">图像 / 视频生成</div>
+    <div class="tool-grid">
+      <div class="tool-card"><div class="t-name">Midjourney</div><div class="t-desc">图像生成质量标杆</div><span class="t-tag t-paid">付费</span></div>
+      <div class="tool-card"><div class="t-name">可灵（快手）</div><div class="t-desc">视频生成领跑国内</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">即梦 AI（字节）</div><div class="t-desc">图视频一体</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">Runway</div><div class="t-desc">视频生成，影视专业向</div><span class="t-tag t-paid">付费</span></div>
+    </div>
+  </div>
+  <div class="tool-section">
+    <div class="tool-section-title">Agent 构建</div>
+    <div class="tool-grid">
+      <div class="tool-card"><div class="t-name">扣子/Coze（字节）</div><div class="t-desc">低代码，插件生态丰富</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">Dify</div><div class="t-desc">开源+云，支持私有部署</div><span class="t-tag t-free">开源</span></div>
+      <div class="tool-card"><div class="t-name">n8n</div><div class="t-desc">开源工作流，系统集成强</div><span class="t-tag t-free">开源</span></div>
+      <div class="tool-card"><div class="t-name">阿里云百炼</div><div class="t-desc">国内云平台，工具链完整</div><span class="t-tag t-cn">中文</span></div>
+    </div>
+  </div>
+  <div class="tool-section">
+    <div class="tool-section-title">办公效率</div>
+    <div class="tool-grid">
+      <div class="tool-card"><div class="t-name">M365 Copilot</div><div class="t-desc">Office 全家桶 AI 助手</div><span class="t-tag t-paid">付费</span></div>
+      <div class="tool-card"><div class="t-name">钉钉 AI（阿里）</div><div class="t-desc">国内企业协作，深度整合</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">飞书 AI（字节）</div><div class="t-desc">字节系协作工具 AI 化</div><span class="t-tag t-cn">中文</span></div>
+      <div class="tool-card"><div class="t-name">Notion AI</div><div class="t-desc">知识管理 + AI 写作</div><span class="t-tag t-paid">付费</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ APPENDIX C 话术 ══════════ -->
+<span class="section-anchor" id="appendix-c"></span>
+<div class="section" style="background:#fafaf8;">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#6b6b7a;">C</div>
+    <div class="section-title-wrap">
+      <h2>附录 C | 客户高频问题话术参考</h2>
+      <p>25 个真实对话场景，建议回答思路</p>
+    </div>
+  </div>
+  <div class="accordion">
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>认知类 · "AI 现在到底能做什么，有没有被夸大？"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>先承认确实有夸大，再给出"真正跑通"和"还在 PPT 里"的分类。真实案例 &gt; 抽象描述，举一个他所在行业的具体落地案例效果最好。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>认知类 · "DeepSeek 出来之后，感觉 AI 能力拉平了，还有什么差距？"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>承认模型能力差距在缩小，但指出真正的差距不在模型，在数据、工程能力、工作流整合。模型是燃料，但会开车的人更值钱。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>认知类 · "AI 会不会取代我们的员工？"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>不要给方向性答案，因为不同岗位答案不同。更有价值的回答是：AI 正在改变工作方式，用 AI 的人会更有竞争力，帮他们找到"AI 让你的团队能做什么以前做不到的事"的角度。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>决策类 · "我们领导让我们研究 AI，但不知道从哪里开始。"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>先问"你们现在最消耗人力、重复度最高的工作是什么"。帮他找到第一个场景比介绍任何产品都重要。从场景出发，再反推需要什么工具。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>决策类 · "AI 项目 ROI 怎么算，我要给老板汇报。"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>拿出 ROI 框架，一起填数字。效率类收益最容易量化，先算出来。再加上战略叙事：如果竞争对手先做了，我们的损失是什么？帮客户做这个计算，你就从销售变成了顾问。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>决策类 · "我们数据比较敏感，能用 AI 吗？"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>不是不能用，是要找对方式。三条路：私有化部署、数据脱敏、开源模型本地运行。帮客户做数据分级：哪些数据绝对不能出去，哪些脱敏后可以，哪些本来就是公开信息。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>决策类 · "我们之前试过 AI，效果不好，为什么？"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>这是一个诊断机会。问他当时卡在哪里——数据没准备好、场景选错了、没有人工兜底、上线后没人管？大多数失败有明确原因，找到原因才能下一次成功。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>技术类 · "RAG 和微调有什么区别，我们应该用哪个？"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>RAG 是"考试时可以翻书"，微调是"提前把内容背进大脑"。99% 的企业场景先用 RAG，因为成本低、灵活、易维护。只有当输出风格、领域术语有极高一致性要求且有大量标注数据时，才考虑微调。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>技术类 · "什么是 Agent，和普通 AI 有什么区别？"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>用"说"和"做"的对比。普通 AI 回答问题，Agent 完成任务。给一个具体例子：同样是"帮我研究竞争对手"，普通 AI 给你文字，Agent 会自动搜索、整理、生成报告。具体场景比抽象定义有说服力得多。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>安全类 · "员工在用 AI，我们不知道他们传了什么数据出去，怎么管？"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>这是影子 AI 问题，几乎所有企业都有。解决思路是"疏"而不是"堵"：提供经过审批的官方 AI 工具满足员工需求，同时建立清晰的使用规范，让员工理解边界在哪里。</p></div></div>
+    <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)"><span>安全类 · "AI 系统本身有哪些安全风险？"</span><span class="accordion-icon">▼</span></button><div class="accordion-body"><p>三类：输入侧（Prompt 注入、数据泄露）、模型侧（幻觉带来的错误决策）、系统侧（Agent 权限过大、供应链安全）。每类给一个真实案例，比抽象描述有说服力。</p></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ APPENDIX D 阅读 ══════════ -->
+<span class="section-anchor" id="appendix-d"></span>
+<div class="section">
+<div class="section-inner">
+  <div class="section-header">
+    <div class="section-number" style="background:#6b6b7a;">D</div>
+    <div class="section-title-wrap">
+      <h2>附录 D | 分级推荐阅读</h2>
+      <p>不求全，只求精</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>级别</th><th>类型</th><th>名称/作者</th><th>推荐理由</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-green">🟢</span> 零基础</td><td>视频</td><td>3Blue1Brown《神经网络》系列</td><td>动画讲解 AI 原理，完全不需要数学基础，是目前最直观的入门材料</td></tr>
+        <tr><td><span class="badge badge-green">🟢</span> 零基础</td><td>报告</td><td>麦肯锡《The State of AI》年度报告</td><td>了解全球 AI 应用现状最权威的商业视角报告，每年更新</td></tr>
+        <tr><td><span class="badge badge-yellow">🟡</span> 进阶</td><td>书籍</td><td>《为什么伟大不能被计划》</td><td>理解 AI 创新和不确定性的底层逻辑，少数能从哲学层面启发 AI 思考的书</td></tr>
+        <tr><td><span class="badge badge-yellow">🟡</span> 进阶</td><td>Newsletter</td><td>Stratechery（Ben Thompson）</td><td>商业战略视角分析科技行业，AI 相关分析质量很高</td></tr>
+        <tr><td><span class="badge badge-yellow">🟡</span> 进阶</td><td>报告</td><td>斯坦福大学《AI Index Report》</td><td>数据最全面的 AI 研究报告，适合需要数据支撑论据的场景</td></tr>
+        <tr><td><span class="badge badge-red">🔴</span> 专家</td><td>博客/X</td><td>Andrej Karpathy（前 Tesla AI 总监）</td><td>前 OpenAI 联创，技术判断极为准确，每篇文章都值得精读</td></tr>
+        <tr><td><span class="badge badge-red">🔴</span> 专家</td><td>播客</td><td>Lex Fridman Podcast</td><td>数小时深度访谈，和 AI 领域最顶级的研究者对话，适合长途出行收听</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-blue" style="margin-top:32px;text-align:center;">
+    <strong>知识库更新机制：</strong>AI 领域变化极快，建议季度更新。重大模型发布、重要监管政策出台、重大安全事件，在一周内更新相关章节。
+  </div>
+</div>
+</div>
+
+</main>
+</div>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+// ── Progress bar ─────────────────────────────────────────
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+  progressBar.style.transform = `scaleX(${progress})`;
+  // Scroll to top button
+  document.getElementById('scrollTop').classList.toggle('visible', scrollTop > 400);
+  // Active nav
+  updateActiveNav();
+});
+
+// ── Mobile menu ──────────────────────────────────────────
+const menuToggle = document.getElementById('menuToggle');
+const sidebar = document.getElementById('sidebar');
+menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+document.addEventListener('click', (e) => {
+  if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+    sidebar.classList.remove('open');
+  }
+});
+
+// ── Active nav tracking ──────────────────────────────────
+function updateActiveNav() {
+  const sections = document.querySelectorAll('.section-anchor');
+  const navItems = document.querySelectorAll('.nav-item');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.getBoundingClientRect().top + window.scrollY - 120) {
+      current = s.id;
+    }
+  });
+  navItems.forEach(item => {
+    item.classList.toggle('active', item.getAttribute('href') === '#' + current);
+  });
+}
+
+// ── Tabs ─────────────────────────────────────────────────
+function switchTab(btn, panelId) {
+  const tabNav = btn.closest('.tab-nav');
+  const tabs = btn.closest('.tabs');
+  tabNav.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  tabs.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ── Accordion ────────────────────────────────────────────
+function toggleAccordion(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  btn.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// ── Sidebar search ───────────────────────────────────────
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const text = item.textContent.toLowerCase();
+    item.style.display = (!q || text.includes(q)) ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-group-title').forEach(t => {
+    t.style.display = '';
+  });
+});
+
+// ── Glossary filter ──────────────────────────────────────
+function filterGlossary(q) {
+  const rows = document.querySelectorAll('#glossary-table tbody tr');
+  q = q.toLowerCase().trim();
+  rows.forEach(row => {
+    row.style.display = (!q || row.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+
+// ── Smooth scroll for nav ────────────────────────────────
+document.querySelectorAll('.nav-item[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const id = link.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+      if (window.innerWidth <= 900) sidebar.classList.remove('open');
+    }
+  });
+});
+
+// ── Topbar breadcrumb update ─────────────────────────────
+const breadcrumb = document.getElementById('breadcrumb-text');
+// initial run
+updateActiveNav();
+</script>
+</body>
+</html>
